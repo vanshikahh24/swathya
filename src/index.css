@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Telemedicine Design System for Rural India
+   Focus: Trust, Accessibility, Medical Professionalism
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Medical Professional Color Palette */
+    --background: 210 20% 98%;
+    --foreground: 210 10% 15%;
+
+    /* Card and Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 15%;
+    --surface-soft: 210 30% 96%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 15%;
+
+    /* Medical Blue Primary System */
+    --primary: 210 100% 40%;
+    --primary-light: 210 100% 50%;
+    --primary-dark: 210 100% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Healing Green Secondary System */
+    --secondary: 140 60% 45%;
+    --secondary-light: 140 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Trust and Safety Colors */
+    --success: 140 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 100% 50%;
+    --warning-foreground: 0 0% 10%;
+    --emergency: 0 85% 55%;
+    --emergency-foreground: 0 0% 100%;
+
+    /* Accessibility and Comfort */
+    --muted: 210 30% 94%;
+    --muted-foreground: 210 10% 45%;
+    --accent: 210 30% 90%;
+    --accent-foreground: 210 10% 15%;
+
+    /* System Colors */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 85%;
+    --input: 210 20% 88%;
+    --ring: 210 100% 40%;
+
+    /* Medical Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-healing: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-trust: linear-gradient(180deg, hsl(var(--background)), hsl(var(--surface-soft)));
+    --gradient-emergency: linear-gradient(135deg, hsl(var(--emergency)), hsl(0 85% 65%));
+
+    /* Shadows for Trust and Depth */
+    --shadow-soft: 0 2px 8px hsl(210 10% 15% / 0.08);
+    --shadow-medium: 0 4px 16px hsl(210 10% 15% / 0.12);
+    --shadow-strong: 0 8px 24px hsl(210 10% 15% / 0.16);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Medical Night Theme */
+    --background: 210 15% 8%;
+    --foreground: 210 30% 95%;
+    --card: 210 15% 10%;
+    --card-foreground: 210 30% 95%;
+    --surface-soft: 210 15% 12%;
+
+    --primary: 210 100% 60%;
+    --primary-light: 210 100% 70%;
+    --primary-dark: 210 100% 50%;
+    --secondary: 140 50% 55%;
+    --secondary-light: 140 50% 65%;
+
+    --success: 140 60% 55%;
+    --warning: 45 90% 60%;
+    --emergency: 0 80% 65%;
+
+    --muted: 210 15% 15%;
+    --muted-foreground: 210 20% 70%;
+    --accent: 210 15% 18%;
+    --accent-foreground: 210 30% 95%;
+    --border: 210 15% 20%;
+    --input: 210 15% 18%;
+  }
+}
+
+@layer components {
+  /* Medical Component Utilities */
+  .medical-card {
+    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-soft)] transition-[var(--transition-smooth)];
+  }
+
+  .medical-card:hover {
+    @apply shadow-[var(--shadow-medium)] scale-[1.02];
+  }
+
+  .medical-button-primary {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground rounded-lg px-6 py-3 font-medium shadow-[var(--shadow-soft)] transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-glow)] hover:scale-105;
+  }
+
+  .medical-button-secondary {
+    @apply bg-gradient-to-r from-secondary to-secondary-light text-secondary-foreground rounded-lg px-6 py-3 font-medium shadow-[var(--shadow-soft)] transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-medium)] hover:scale-105;
+  }
+
+  .medical-button-emergency {
+    @apply bg-gradient-to-r from-emergency via-emergency to-[hsl(0_85%_65%)] text-emergency-foreground rounded-lg px-8 py-4 font-bold text-lg shadow-[var(--shadow-medium)] transition-[var(--transition-bounce)] hover:shadow-[0_0_30px_hsl(var(--emergency)_/_0.5)] hover:scale-110 animate-pulse;
+  }
+
+  .medical-input {
+    @apply bg-input border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-[var(--transition-smooth)];
+  }
+
+  .gradient-trust {
+    background: var(--gradient-trust);
+  }
+
+  .gradient-healing {
+    background: var(--gradient-healing);
+  }
+
+  .text-accessible {
+    @apply text-lg leading-relaxed;
+  }
+
+  .icon-accessible {
+    @apply w-8 h-8 md:w-10 md:h-10;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
